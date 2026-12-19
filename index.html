@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8b1e3f"><link rel="manifest" href="manifest.webmanifest"><title>DIC Mobile POS</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#211b1d;background:#f7f4f3}*{box-sizing:border-box}body{margin:0;padding-bottom:40px}
+header{background:#8b1e3f;color:white;padding:18px 16px;position:sticky;top:0;z-index:3}header h1{margin:0;font-size:20px}header small{opacity:.85}
+main{max-width:680px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.tabs button,.action{border:0;border-radius:12px;padding:12px 14px;background:#eadde1;color:#54142a;font-weight:700}
+.tabs button.active,.primary{background:#8b1e3f;color:white}.panel{background:white;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 12px #0000000b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:1px solid #eadde1;border-radius:12px;background:white;padding:14px;text-align:left;font-weight:700;min-height:66px}.item small{display:block;color:#76676c;font-weight:400;margin-top:5px}
+select,input{font:inherit;padding:12px;border:1px solid #d8cbd0;border-radius:10px;width:100%;background:white;margin:5px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.muted{color:#756970;font-size:13px}.big{font-size:24px;font-weight:800}.hidden{display:none}.line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}.line button{border:0;border-radius:8px;padding:7px 11px;background:#f0e6e9}.danger{background:#f8e5e8;color:#8b1e3f}.price{color:#8b1e3f;font-weight:800}
+</style></head><body><header><h1>DIC Mobile POS</h1><small>Standalone offline point of sale</small></header><main>
+<div class="tabs"><button class="active" data-tab="sale">New Sale</button><button data-tab="reports">Reports</button><button data-tab="backup">Backup</button></div>
+<section id="sale">
+<div class="panel"><b>Choose category</b><div class="grid" id="categories"></div></div>
+<div class="panel"><b>Products</b><div class="grid" id="products"></div></div>
+<div class="panel"><b>Selected item</b><div id="selection" class="muted">Choose a product.</div><div class="row"><select id="size"><option value="">Select size</option></select><button class="action primary" id="add">Add to cart</button></div></div>
+<div class="panel"><b>Cart</b><div id="cart"></div><div class="line"><b>Total</b><span class="big" id="total">₱0.00</span></div><label>Cash received</label><input id="cash" type="number" inputmode="decimal" placeholder="Enter amount received"><div class="line"><b>Change</b><b id="change">₱0.00</b></div><button class="action primary" id="complete" style="width:100%">Complete sale</button></div>
+</section>
+<section id="reports" class="hidden"><div class="panel"><b>Daily report</b><input type="date" id="reportDate"><div id="report"></div><button class="action" id="csv">Export daily CSV</button></div></section>
+<section id="backup" class="hidden"><div class="panel"><b>Backup / Restore</b><p class="muted">Download a copy of your sales or restore a previous backup.</p><button class="action primary" id="exportBackup">Download JSON backup</button><input type="file" id="restore" accept="application/json"></div><div class="panel"><button class="action danger" id="clear">Clear all local sales</button></div></section>
+</main><script src="app.js"></script></body></html>

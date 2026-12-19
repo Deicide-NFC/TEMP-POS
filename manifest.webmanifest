@@ -1,0 +1,9 @@
+{
+  "name": "DIC Mobile POS",
+  "short_name": "DIC POS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4f3",
+  "theme_color": "#8b1e3f"
+}
