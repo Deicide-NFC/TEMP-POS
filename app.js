@@ -12,6 +12,7 @@ $('#products').innerHTML=products.map((p,i)=>p.category===category?`<button data
 const sizes=[...new Set(products.filter(p=>p.category===category).flatMap(p=>Object.keys(p.sizes)))];
 $('#sizes').innerHTML=paying?['Exact',1000,500,100,50,20].map(v=>`<button data-cash="${v}">${v}</button>`).join(''):sizes.map(k=>`<button data-size="${k}" class="${k===size?'on':''}">${k}</button>`).join('');
 $('#cart').innerHTML=cart.map((x,i)=>`<button data-line="${i}" class="${i===picked?'on':''}"><span>${x.qty} × ${x.name} (${x.size})</span><span>${peso(x.price*x.qty)}</span></button>`).join('')||'<p>No items yet. Tap a size, then a product.</p>';
+$('#pos').dataset.c=cats.indexOf(category);
 const t=total();
 $('#total').textContent=peso(t);
 $('#info').innerHTML=paying?`<b>Cash: ${entry?peso(entry):'type amount'}</b><b>Change: ${peso(Math.max(0,entry-t))}</b>`:`<span>${entry?'Quantity: '+entry:picked>=0?'✕ removes selected item':''}</span><span>Total</span>`;

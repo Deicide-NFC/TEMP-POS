@@ -22,6 +22,22 @@ dialog{margin:auto;width:min(92vw,560px);max-height:85vh;border:0;border-radius:
 dialog button,dialog input{padding:10px;margin:6px 6px 6px 0;background:#ece7e8;border:0;border-radius:8px}.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
 #toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#211b1d;color:#fff;padding:10px 16px;border-radius:8px;z-index:5}#toast:empty{display:none}
 @media(orientation:portrait){#pos{grid-template:"order order" 24% "products sizes" minmax(0,1fr) "cats cats" 56px "pad pad" 32%/minmax(0,1fr) 72px}}
+/* theme */
+body{background:#2a1a1f}
+#pos{gap:8px;padding:8px;grid-template:"products sizes order" minmax(0,1fr) "products sizes pad" 90px "cats cats pad" minmax(0,42%)/minmax(0,1fr) 13% 32%;grid-template-rows:minmax(0,1fr) minmax(0,40%) 88px;--c:#8b1e3f}
+#pos[data-c="1"]{--c:#6b3fa0}#pos[data-c="2"]{--c:#8a5a2b}
+#pos>*{background:#f6f0ea;border-radius:16px;padding:8px}
+#pos button{box-shadow:0 2px 0 #0002;border-radius:12px}#pos button:active{transform:translateY(2px);box-shadow:none}
+#products{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-rows:minmax(100px,1fr);max-height:100%}
+#products button{font-size:16px;border-top:7px solid var(--c)}#products small{display:block;margin-top:6px;font-size:18px;font-weight:800;color:var(--c)}
+#pos #sizes button{font-size:19px}#pos #sizes button.on{background:var(--c)}
+#cats{align-self:end;height:100%}#pos #cats button{font-size:20px;background:#fff;border-bottom:7px solid #8b1e3f}
+#pos #cats button:nth-child(2){border-color:#6b3fa0}#pos #cats button:nth-child(3){border-color:#8a5a2b}#pos #cats button[data-menu]{border-color:#777}
+#pos #cats button.on{background:var(--c);color:#fff}
+#pos #order{background:#fff}#cart button{font-size:15px;box-shadow:none;border-bottom:1px dashed #cbbdb5}#cart p{color:#76676c;text-align:center;margin-top:24px}
+#info{padding:8px 4px;font-size:16px}#total{background:#2a1a1f;color:#fff;border-radius:12px;padding:8px 14px;font-size:clamp(26px,6vmin,44px)}
+#pos #pad [data-k=ok]{background:#1f7a4d}#pos #pad [data-k=x]{background:#fbe4e2}
+@media(orientation:portrait){#pos{grid-template:"order order" "products sizes" "cats cats" "pad pad"/minmax(0,1fr) 76px;grid-template-rows:24% minmax(0,1fr) 64px 32%}#pos #cats button{font-size:14px}#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <main id="pos">
 <div id="products"></div><div id="sizes"></div>
