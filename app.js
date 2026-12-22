@@ -8,9 +8,10 @@ let timer;function toast(m){$('#toast').textContent=m;clearTimeout(timer);timer=
 function render(){
 const cats=[...new Set(products.map(p=>p.category))];
 $('#cats').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c===category?'on':''}">${c}</button>`).join('')+'<button data-menu style="flex:.4" aria-label="Reports and backup">☰</button>';
-$('#products').innerHTML=products.map((p,i)=>p.category===category?`<button data-p="${i}" ${size&&p.sizes[size]==null?'disabled':''}>${p.name}${size&&p.sizes[size]!=null?'<br><small>₱'+p.sizes[size]+'</small>':''}</button>`:'').join('');
 const sizes=[...new Set(products.filter(p=>p.category===category).flatMap(p=>Object.keys(p.sizes)))];
+if(sizes.length===1)size=sizes[0];
 $('#sizes').innerHTML=paying?['Exact',1000,500,100,50,20].map(v=>`<button data-cash="${v}">${v}</button>`).join(''):sizes.map(k=>`<button data-size="${k}" class="${k===size?'on':''}">${k}</button>`).join('');
+$('#products').innerHTML=products.map((p,i)=>p.category===category?`<button data-p="${i}" ${size&&p.sizes[size]==null?'disabled':''}>${p.name}${size&&p.sizes[size]!=null?'<br><small>₱'+p.sizes[size]+'</small>':''}</button>`:'').join('');
 $('#cart').innerHTML=cart.map((x,i)=>`<button data-line="${i}" class="${i===picked?'on':''}"><span>${x.qty} × ${x.name} (${x.size})</span><span>${peso(x.price*x.qty)}</span></button>`).join('')||'<p>No items yet. Tap a size, then a product.</p>';
 $('#pos').dataset.c=cats.indexOf(category);
 const t=total();

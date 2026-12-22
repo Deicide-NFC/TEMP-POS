@@ -1,176 +1,449 @@
 [
-  {
-    "category": "Premium Cakes",
-    "name": "Black Forest Cake Regular",
-    "sizes": {
-      "REG": 749,
-      "JR": 559,
-      "PT": 259
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Chocolate Mousse Cake Regular",
-    "sizes": {
-      "REG": 779,
-      "JR": 599,
-      "PT": null
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Ube Bloom Cake Regular",
-    "sizes": {
-      "REG": 749,
-      "JR": 559,
-      "PT": 259
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Chocolate Bliss Regular",
-    "sizes": {
-      "REG": 559,
-      "JR": 359,
-      "PT": 219
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Mango Blossom Cake Regular",
-    "sizes": {
-      "REG": 749,
-      "JR": 559,
-      "PT": 259
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Tiramisu Cloud Cake Regular",
-    "sizes": {
-      "REG": 749,
-      "JR": 559,
-      "PT": 259
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Salted Caramel Bliss Regular",
-    "sizes": {
-      "REG": 559,
-      "JR": 359,
-      "PT": 229
-    }
-  },
-  {
-    "category": "Premium Cakes",
-    "name": "Red Velvet Indulgence",
-    "sizes": {
-      "REG": 899,
-      "JR": 649,
-      "PT": null
-    }
-  },
-  {
-    "category": "Dedication Cakes",
-    "name": "Chocolate DC Round",
-    "sizes": {
-      "ROUND": 459,
-      "REG": 699,
-      "LARGE": 979
-    }
-  },
-  {
-    "category": "Dedication Cakes",
-    "name": "Mocha DC Round",
-    "sizes": {
-      "ROUND": 519,
-      "REG": 769,
-      "LARGE": null
-    }
-  },
-  {
-    "category": "Dedication Cakes",
-    "name": "Round Holiday Chocolate DC",
-    "sizes": {
-      "ROUND": 479,
-      "REG": 719,
-      "LARGE": null
-    }
-  },
-  {
-    "category": "Dedication Cakes",
-    "name": "Supreme Caramel-Mocha DC Round",
-    "sizes": {
-      "ROUND": 609,
-      "REG": 899,
-      "LARGE": null
-    }
-  },
-  {
-    "category": "Dedication Cakes",
-    "name": "Supreme Chocolate-Caramel DC Round",
-    "sizes": {
-      "ROUND": 599,
-      "REG": 899,
-      "LARGE": null
-    }
-  },
-  {
-    "category": "Dedication Cakes",
-    "name": "Supreme Ube-Cheese DC Round",
-    "sizes": {
-      "ROUND": 609,
-      "REG": null,
-      "LARGE": null
-    }
-  },
-  {
-    "category": "Rolls",
-    "name": "Ube 'N Cream Roll Full",
-    "sizes": {
-      "FULL": 499,
-      "HALF": null
-    }
-  },
-  {
-    "category": "Rolls",
-    "name": "Mocha Roll Full",
-    "sizes": {
-      "FULL": 499,
-      "HALF": null
-    }
-  },
-  {
-    "category": "Rolls",
-    "name": "BDM Roll Full outsourced",
-    "sizes": {
-      "FULL": 539,
-      "HALF": null
-    }
-  },
-  {
-    "category": "Rolls",
-    "name": "Milky Caramel Roll Full",
-    "sizes": {
-      "FULL": 399,
-      "HALF": null
-    }
-  },
-  {
-    "category": "Rolls",
-    "name": "Triple Chocolate Roll Full 2025",
-    "sizes": {
-      "FULL": 399,
-      "HALF": 299
-    }
-  },
-  {
-    "category": "Rolls",
-    "name": "Chocolate Roll Full",
-    "sizes": {
-      "FULL": 339,
-      "HALF": 249
-    }
+ {
+  "category": "Premium Cakes",
+  "name": "Black Forest Cake Regular",
+  "sizes": {
+   "REG": 749,
+   "JR": 559,
+   "PT": 259
   }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Chocolate Mousse Cake Regular",
+  "sizes": {
+   "REG": 779,
+   "JR": 599,
+   "PT": null
+  }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Ube Bloom Cake Regular",
+  "sizes": {
+   "REG": 749,
+   "JR": 559,
+   "PT": 259
+  }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Chocolate Bliss Regular",
+  "sizes": {
+   "REG": 559,
+   "JR": 359,
+   "PT": 219
+  }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Mango Blossom Cake Regular",
+  "sizes": {
+   "REG": 749,
+   "JR": 559,
+   "PT": 259
+  }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Tiramisu Cloud Cake Regular",
+  "sizes": {
+   "REG": 749,
+   "JR": 559,
+   "PT": 259
+  }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Salted Caramel Bliss Regular",
+  "sizes": {
+   "REG": 559,
+   "JR": 359,
+   "PT": 229
+  }
+ },
+ {
+  "category": "Premium Cakes",
+  "name": "Red Velvet Indulgence",
+  "sizes": {
+   "REG": 899,
+   "JR": 649,
+   "PT": null
+  }
+ },
+ {
+  "category": "Dedication Cakes",
+  "name": "Chocolate DC Round",
+  "sizes": {
+   "ROUND": 459,
+   "REG": 699,
+   "LARGE": 979
+  }
+ },
+ {
+  "category": "Dedication Cakes",
+  "name": "Mocha DC Round",
+  "sizes": {
+   "ROUND": 519,
+   "REG": 769,
+   "LARGE": null
+  }
+ },
+ {
+  "category": "Dedication Cakes",
+  "name": "Round Holiday Chocolate DC",
+  "sizes": {
+   "ROUND": 479,
+   "REG": 719,
+   "LARGE": null
+  }
+ },
+ {
+  "category": "Dedication Cakes",
+  "name": "Supreme Caramel-Mocha DC Round",
+  "sizes": {
+   "ROUND": 609,
+   "REG": 899,
+   "LARGE": null
+  }
+ },
+ {
+  "category": "Dedication Cakes",
+  "name": "Supreme Chocolate-Caramel DC Round",
+  "sizes": {
+   "ROUND": 599,
+   "REG": 899,
+   "LARGE": null
+  }
+ },
+ {
+  "category": "Dedication Cakes",
+  "name": "Supreme Ube-Cheese DC Round",
+  "sizes": {
+   "ROUND": 609,
+   "REG": null,
+   "LARGE": null
+  }
+ },
+ {
+  "category": "Rolls",
+  "name": "Ube 'N Cream Roll Full",
+  "sizes": {
+   "FULL": 499,
+   "HALF": null
+  }
+ },
+ {
+  "category": "Rolls",
+  "name": "Mocha Roll Full",
+  "sizes": {
+   "FULL": 499,
+   "HALF": null
+  }
+ },
+ {
+  "category": "Rolls",
+  "name": "BDM Roll Full outsourced",
+  "sizes": {
+   "FULL": 539,
+   "HALF": null
+  }
+ },
+ {
+  "category": "Rolls",
+  "name": "Milky Caramel Roll Full",
+  "sizes": {
+   "FULL": 399,
+   "HALF": null
+  }
+ },
+ {
+  "category": "Rolls",
+  "name": "Triple Chocolate Roll Full 2025",
+  "sizes": {
+   "FULL": 399,
+   "HALF": 299
+  }
+ },
+ {
+  "category": "Rolls",
+  "name": "Chocolate Roll Full",
+  "sizes": {
+   "FULL": 339,
+   "HALF": 249
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "BM",
+  "sizes": {
+   "PC": 30
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "UM",
+  "sizes": {
+   "PC": 39
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "MM",
+  "sizes": {
+   "PC": 39
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "CHM",
+  "sizes": {
+   "PC": 39
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "H TOP",
+  "sizes": {
+   "PC": 25
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "ENS",
+  "sizes": {
+   "PC": 38
+  }
+ },
+ {
+  "category": "Mamon",
+  "name": "UBENS",
+  "sizes": {
+   "PC": 48
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "CHCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "DDCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "CCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "MMCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "UMCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "RVCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "CPBCS",
+  "sizes": {
+   "PC": 40
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "MCS",
+  "sizes": {
+   "PC": 45
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "TAI S",
+  "sizes": {
+   "PC": 45
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "BCR S",
+  "sizes": {
+   "PC": 49
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "MC LF",
+  "sizes": {
+   "PC": 145
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "TAI LF",
+  "sizes": {
+   "PC": 145
+  }
+ },
+ {
+  "category": "Cake Slices",
+  "name": "BCR LF",
+  "sizes": {
+   "PC": 150
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "BM 5'S",
+  "sizes": {
+   "PC": 145
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "BM 10'S",
+  "sizes": {
+   "PC": 290
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "ASSTD MAMON",
+  "sizes": {
+   "PC": 174
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "ENS 4'S",
+  "sizes": {
+   "PC": 148
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "ENS 8'S",
+  "sizes": {
+   "PC": 296
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "CS 5'S",
+  "sizes": {
+   "PC": 195
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "CS 8'S",
+  "sizes": {
+   "PC": 312
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "MOIST 5'S",
+  "sizes": {
+   "PC": 220
+  }
+ },
+ {
+  "category": "PBD's",
+  "name": "PBD 5'S",
+  "sizes": {
+   "PC": 173
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "PVN PE",
+  "sizes": {
+   "PC": 120
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "PVN PN",
+  "sizes": {
+   "PC": 120
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "PVN 10'S",
+  "sizes": {
+   "PC": 200
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "PVN 15'S",
+  "sizes": {
+   "PC": 225
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "PVN 16'S",
+  "sizes": {
+   "PC": 300
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "PVN 22'S",
+  "sizes": {
+   "PC": 330
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "BUPT",
+  "sizes": {
+   "PC": 149
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "FB",
+  "sizes": {
+   "PC": 240
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "MCRN",
+  "sizes": {
+   "PC": 135
+  }
+ },
+ {
+  "category": "Polvoron",
+  "name": "CRK",
+  "sizes": {
+   "PC": 89
+  }
+ }
 ]

@@ -38,6 +38,9 @@ body{background:#2a1a1f}
 #info{padding:8px 4px;font-size:16px}#total{background:#2a1a1f;color:#fff;border-radius:12px;padding:8px 14px;font-size:clamp(26px,6vmin,44px)}
 #pos #pad [data-k=ok]{background:#1f7a4d}#pos #pad [data-k=x]{background:#fbe4e2}
 @media(orientation:portrait){#pos{grid-template:"order order" "products sizes" "cats cats" "pad pad"/minmax(0,1fr) 76px;grid-template-rows:24% minmax(0,1fr) 64px 32%}#pos #cats button{font-size:14px}#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pos #cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}#pos #cats button{font-size:15px;line-height:1.15;border-bottom-width:4px}
+#pos{grid-template-rows:minmax(0,1fr) minmax(0,32%) 128px}
+@media(orientation:portrait){#pos{grid-template-rows:20% minmax(0,1fr) 110px 32%}#pos #cats button{font-size:12px}}
 </style></head><body>
 <main id="pos">
 <div id="products"></div><div id="sizes"></div>
