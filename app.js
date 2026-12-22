@@ -1,4 +1,4 @@
-let products=[],cart=[],category='',size='',entry='',paying=false,picked=-1,transactions=JSON.parse(localStorage.getItem('dic_sales')||'[]');
+let products=[],cart=[],category='',size='',entry='',paying=false,history=[],typing=false,picked=-1,transactions=JSON.parse(localStorage.getItem('dic_sales')||'[]');
 const $=q=>document.querySelector(q);
 const peso=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const save=()=>localStorage.setItem('dic_sales',JSON.stringify(transactions));
@@ -10,7 +10,7 @@ const cats=[...new Set(products.map(p=>p.category))];
 $('#cats').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c===category?'on':''}">${c}</button>`).join('')+'<button data-menu style="flex:.4" aria-label="Reports and backup">☰</button>';
 $('#products').innerHTML=products.map((p,i)=>p.category===category?`<button data-p="${i}" ${size&&p.sizes[size]==null?'disabled':''}>${p.name}${size&&p.sizes[size]!=null?'<br><small>₱'+p.sizes[size]+'</small>':''}</button>`:'').join('');
 const sizes=[...new Set(products.filter(p=>p.category===category).flatMap(p=>Object.keys(p.sizes)))];
-$('#sizes').innerHTML=sizes.map(k=>`<button data-size="${k}" class="${k===size?'on':''}">${k}</button>`).join('');
+$('#sizes').innerHTML=paying?['Exact',1000,500,100,50,20].map(v=>`<button data-cash="${v}">${v}</button>`).join(''):sizes.map(k=>`<button data-size="${k}" class="${k===size?'on':''}">${k}</button>`).join('');
 $('#cart').innerHTML=cart.map((x,i)=>`<button data-line="${i}" class="${i===picked?'on':''}"><span>${x.qty} × ${x.name} (${x.size})</span><span>${peso(x.price*x.qty)}</span></button>`).join('')||'<p>No items yet. Tap a size, then a product.</p>';
 const t=total();
 $('#total').textContent=peso(t);
@@ -18,18 +18,19 @@ $('#info').innerHTML=paying?`<b>Cash: ${entry?peso(entry):'type amount'}</b><b>C
 }
 $('#pad').innerHTML=['1','2','3','4','5','6','7','8','9','x','0','ok'].map(k=>`<button data-k="${k}" aria-label="${k==='x'?'Cancel':k==='ok'?'Confirm':k}">${k==='x'?'✕':k==='ok'?'✓':k}</button>`).join('');
 function press(k){
-if(k==='x'){if(entry)entry='';else if(paying)paying=false;else if(cart.length){cart.splice(picked>=0?picked:cart.length-1,1);picked=-1}return}
-if(k!=='ok'){if(entry.length<(paying?7:3)&&(entry||k!=='0'))entry+=k;return}
+if(k==='x'){if(paying){typing=false;if(history.length)entry=history.pop();else paying=false;return}if(entry)entry='';else if(cart.length){cart.splice(picked>=0?picked:cart.length-1,1);picked=-1}return}
+if(k!=='ok'){if(paying&&!typing){if(k==='0')return;history.push(entry);entry='';typing=true}if(entry.length<(paying?7:3)&&(entry||k!=='0'))entry+=k;return}
 if(!cart.length)return toast('Add an item first.');
-if(!paying){paying=true;entry='';picked=-1;return}
+if(!paying){paying=true;entry='';history=[];typing=false;picked=-1;return}
 const t=total(),cash=+entry;
 if(cash<t)return toast('Cash is less than the total.');
 transactions.push({id:Date.now(),date:new Date().toISOString(),items:cart.map(x=>({...x})),total:t,cash,change:cash-t});save();
-cart=[];entry='';paying=false;toast('Sale saved. Change: '+peso(cash-t))}
+cart=[];entry='';paying=false;history=[];toast('Sale saved. Change: '+peso(cash-t))}
 $('#pos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if('menu' in d){renderReport();return $('#menu').showModal()}
 if(d.k)press(d.k);
 else if(d.cat){category=d.cat;size=''}
+else if(d.cash){history.push(entry);typing=false;if(d.cash==='Exact'){entry=String(total());toast('Exact amount received.')}else entry=String((+entry||0)+ +d.cash)}
 else if(paying)return toast('Press ✕ to go back to the order.');
 else if(d.size){size=d.size}
 else if(d.line){picked=picked===+d.line?-1:+d.line}
