@@ -1,24 +1,49 @@
-let products=[],cart=[],selected=null,transactions=JSON.parse(localStorage.getItem('dic_sales')||'[]');
+let products=[],cart=[],category='',size='',entry='',paying=false,picked=-1,transactions=JSON.parse(localStorage.getItem('dic_sales')||'[]');
+const $=q=>document.querySelector(q);
 const peso=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const save=()=>localStorage.setItem('dic_sales',JSON.stringify(transactions));
-fetch('./products.json').then(r=>r.json()).then(data=>{products=data;renderCategories()}).catch(()=>alert('Product list could not load. Please open the published app link while online once.'));
-let category='';
-function renderCategories(){let cats=[...new Set(products.map(p=>p.category))];category=cats[0]||'';document.querySelector('#categories').innerHTML=cats.map(c=>`<button class="item" data-cat="${c}">${c}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderProducts();document.querySelectorAll('[data-cat]').forEach(x=>x.style.borderColor=x===b?'#8b1e3f':'#eadde1')});renderProducts()}
-function renderProducts(){let list=products.filter(p=>p.category===category);document.querySelector('#products').innerHTML=list.map((p,i)=>`<button class="item" data-index="${products.indexOf(p)}">${p.name}</button>`).join('');document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>selectProduct(+b.dataset.index))}
-function selectProduct(i){selected=products[i];document.querySelector('#selection').textContent=selected.name;let s=document.querySelector('#size');s.innerHTML='<option value="">Select size</option>'+Object.entries(selected.sizes).map(([k,v])=>`<option value="${k}" ${v===null?'disabled':''}>${k} — ${v===null?'Unavailable':peso(v)}</option>`).join('')}
-document.querySelector('#add').onclick=()=>{if(!selected)return alert('Choose a product first.');let size=document.querySelector('#size').value;if(!size)return alert('Choose an available size.');let price=selected.sizes[size];let line=cart.find(x=>x.name===selected.name&&x.size===size);if(line)line.qty++;else cart.push({name:selected.name,category:selected.category,size,price,qty:1});renderCart()};
-function renderCart(){document.querySelector('#cart').innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><div style="flex:1"><b>${x.name}</b><div class="muted">${x.size} · ${peso(x.price)} each</div></div><div><button data-minus="${i}">−</button> ${x.qty} <button data-plus="${i}">+</button> <button data-remove="${i}">×</button></div><b>${peso(x.price*x.qty)}</b></div>`).join(''):'<p class="muted">Cart is empty.</p>';document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{let i=+b.dataset.minus;if(--cart[i].qty<=0)cart.splice(i,1);renderCart()});document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{cart[+b.dataset.plus].qty++;renderCart()});document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()});let t=cart.reduce((a,x)=>a+x.price*x.qty,0);document.querySelector('#total').textContent=peso(t);calcChange()}
-function calcChange(){let t=cart.reduce((a,x)=>a+x.price*x.qty,0);document.querySelector('#change').textContent=peso(Math.max(0,(+document.querySelector('#cash').value||0)-t))}
-document.querySelector('#cash').oninput=calcChange;
-document.querySelector('#complete').onclick=()=>{let total=cart.reduce((a,x)=>a+x.price*x.qty,0),cash=+document.querySelector('#cash').value;if(!cart.length)return alert('Cart is empty.');if(cash<total)return alert('Cash received is less than the total.');transactions.push({id:Date.now(),date:new Date().toISOString(),items:cart.map(x=>({...x})),total,cash,change:cash-total});save();cart=[];document.querySelector('#cash').value='';renderCart();alert('Sale saved on this phone.')};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.querySelector('#'+b.dataset.tab).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='reports')renderReport()});
-document.querySelector('#reportDate').value=new Date().toISOString().slice(0,10);
-function daily(){let d=document.querySelector('#reportDate').value;return transactions.filter(t=>t.date.slice(0,10)===d)}
+const day=d=>new Date(d).toLocaleDateString('en-CA');
+const total=()=>cart.reduce((a,x)=>a+x.price*x.qty,0);
+let timer;function toast(m){$('#toast').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3500)}
+function render(){
+const cats=[...new Set(products.map(p=>p.category))];
+$('#cats').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c===category?'on':''}">${c}</button>`).join('')+'<button data-menu style="flex:.4" aria-label="Reports and backup">☰</button>';
+$('#products').innerHTML=products.map((p,i)=>p.category===category?`<button data-p="${i}" ${size&&p.sizes[size]==null?'disabled':''}>${p.name}${size&&p.sizes[size]!=null?'<br><small>₱'+p.sizes[size]+'</small>':''}</button>`:'').join('');
+const sizes=[...new Set(products.filter(p=>p.category===category).flatMap(p=>Object.keys(p.sizes)))];
+$('#sizes').innerHTML=sizes.map(k=>`<button data-size="${k}" class="${k===size?'on':''}">${k}</button>`).join('');
+$('#cart').innerHTML=cart.map((x,i)=>`<button data-line="${i}" class="${i===picked?'on':''}"><span>${x.qty} × ${x.name} (${x.size})</span><span>${peso(x.price*x.qty)}</span></button>`).join('')||'<p>No items yet. Tap a size, then a product.</p>';
+const t=total();
+$('#total').textContent=peso(t);
+$('#info').innerHTML=paying?`<b>Cash: ${entry?peso(entry):'type amount'}</b><b>Change: ${peso(Math.max(0,entry-t))}</b>`:`<span>${entry?'Quantity: '+entry:picked>=0?'✕ removes selected item':''}</span><span>Total</span>`;
+}
+$('#pad').innerHTML=['1','2','3','4','5','6','7','8','9','x','0','ok'].map(k=>`<button data-k="${k}" aria-label="${k==='x'?'Cancel':k==='ok'?'Confirm':k}">${k==='x'?'✕':k==='ok'?'✓':k}</button>`).join('');
+function press(k){
+if(k==='x'){if(entry)entry='';else if(paying)paying=false;else if(cart.length){cart.splice(picked>=0?picked:cart.length-1,1);picked=-1}return}
+if(k!=='ok'){if(entry.length<(paying?7:3)&&(entry||k!=='0'))entry+=k;return}
+if(!cart.length)return toast('Add an item first.');
+if(!paying){paying=true;entry='';picked=-1;return}
+const t=total(),cash=+entry;
+if(cash<t)return toast('Cash is less than the total.');
+transactions.push({id:Date.now(),date:new Date().toISOString(),items:cart.map(x=>({...x})),total:t,cash,change:cash-t});save();
+cart=[];entry='';paying=false;toast('Sale saved. Change: '+peso(cash-t))}
+$('#pos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if('menu' in d){renderReport();return $('#menu').showModal()}
+if(d.k)press(d.k);
+else if(d.cat){category=d.cat;size=''}
+else if(paying)return toast('Press ✕ to go back to the order.');
+else if(d.size){size=d.size}
+else if(d.line){picked=picked===+d.line?-1:+d.line}
+else if(d.p){if(!size)return toast('Pick a size first.');
+const p=products[+d.p];cart.push({name:p.name,category:p.category,size,price:p.sizes[size],qty:+entry||1});entry='';picked=-1}
+render()};
+fetch('./products.json').then(r=>r.json()).then(data=>{products=data;category=data[0]?.category||'';render()}).catch(()=>toast('Product list could not load. Open the app once while online.'));
+$('#reportDate').value=day(Date.now());
+function daily(){let d=document.querySelector('#reportDate').value;return transactions.filter(t=>day(t.date)===d)}
 function renderReport(){let ts=daily(),sum=ts.reduce((a,t)=>a+t.total,0),qty=ts.reduce((a,t)=>a+t.items.reduce((n,x)=>n+x.qty,0),0);document.querySelector('#report').innerHTML=`<p>Sales: <b>${peso(sum)}</b></p><p>Transactions: <b>${ts.length}</b></p><p>Items sold: <b>${qty}</b></p>`+ts.map(t=>`<div class="line"><span>${new Date(t.date).toLocaleTimeString()} · ${t.items.map(x=>x.name+' '+x.size+' ×'+x.qty).join(', ')}</span><b>${peso(t.total)}</b></div>`).join('')}
 document.querySelector('#reportDate').onchange=renderReport;
 function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 document.querySelector('#exportBackup').onclick=()=>download('dic-pos-backup.json',JSON.stringify(transactions,null,2),'application/json');
 document.querySelector('#restore').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw 0;transactions=data;save();alert('Backup restored.')}catch{alert('Invalid backup file.')}};
-document.querySelector('#csv').onclick=()=>{let rows=[['Date','Transaction ID','Category','Product','Size','Quantity','Unit Price','Line Total','Transaction Total']];daily().forEach(t=>t.items.forEach(x=>rows.push([t.date,t.id,x.category,x.name,x.size,x.qty,x.price,x.price*x.qty,t.total])));download('dic-pos-sales.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\\n'),'text/csv')};
+document.querySelector('#csv').onclick=()=>{let rows=[['Date','Transaction ID','Category','Product','Size','Quantity','Unit Price','Line Total','Transaction Total']];daily().forEach(t=>t.items.forEach(x=>rows.push([t.date,t.id,x.category,x.name,x.size,x.qty,x.price,x.price*x.qty,t.total])));download('dic-pos-sales.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')};
 document.querySelector('#clear').onclick=()=>{if(confirm('Permanently clear all locally saved sales?')){transactions=[];save();renderReport()}};
-renderCart();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+render();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));

@@ -2,20 +2,36 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8b1e3f"><link rel="manifest" href="manifest.webmanifest"><title>DIC Mobile POS</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#211b1d;background:#f7f4f3}*{box-sizing:border-box}body{margin:0;padding-bottom:40px}
-header{background:#8b1e3f;color:white;padding:18px 16px;position:sticky;top:0;z-index:3}header h1{margin:0;font-size:20px}header small{opacity:.85}
-main{max-width:680px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.tabs button,.action{border:0;border-radius:12px;padding:12px 14px;background:#eadde1;color:#54142a;font-weight:700}
-.tabs button.active,.primary{background:#8b1e3f;color:white}.panel{background:white;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 12px #0000000b}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{border:1px solid #eadde1;border-radius:12px;background:white;padding:14px;text-align:left;font-weight:700;min-height:66px}.item small{display:block;color:#76676c;font-weight:400;margin-top:5px}
-select,input{font:inherit;padding:12px;border:1px solid #d8cbd0;border-radius:10px;width:100%;background:white;margin:5px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.muted{color:#756970;font-size:13px}.big{font-size:24px;font-weight:800}.hidden{display:none}.line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}.line button{border:0;border-radius:8px;padding:7px 11px;background:#f0e6e9}.danger{background:#f8e5e8;color:#8b1e3f}.price{color:#8b1e3f;font-weight:800}
-</style></head><body><header><h1>DIC Mobile POS</h1><small>Standalone offline point of sale</small></header><main>
-<div class="tabs"><button class="active" data-tab="sale">New Sale</button><button data-tab="reports">Reports</button><button data-tab="backup">Backup</button></div>
-<section id="sale">
-<div class="panel"><b>Choose category</b><div class="grid" id="categories"></div></div>
-<div class="panel"><b>Products</b><div class="grid" id="products"></div></div>
-<div class="panel"><b>Selected item</b><div id="selection" class="muted">Choose a product.</div><div class="row"><select id="size"><option value="">Select size</option></select><button class="action primary" id="add">Add to cart</button></div></div>
-<div class="panel"><b>Cart</b><div id="cart"></div><div class="line"><b>Total</b><span class="big" id="total">₱0.00</span></div><label>Cash received</label><input id="cash" type="number" inputmode="decimal" placeholder="Enter amount received"><div class="line"><b>Change</b><b id="change">₱0.00</b></div><button class="action primary" id="complete" style="width:100%">Complete sale</button></div>
-</section>
-<section id="reports" class="hidden"><div class="panel"><b>Daily report</b><input type="date" id="reportDate"><div id="report"></div><button class="action" id="csv">Export daily CSV</button></div></section>
-<section id="backup" class="hidden"><div class="panel"><b>Backup / Restore</b><p class="muted">Download a copy of your sales or restore a previous backup.</p><button class="action primary" id="exportBackup">Download JSON backup</button><input type="file" id="restore" accept="application/json"></div><div class="panel"><button class="action danger" id="clear">Clear all local sales</button></div></section>
-</main><script src="app.js"></script></body></html>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{font-family:system-ui,sans-serif;background:#fff;color:#211b1d;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation;border-radius:8px;background:#fff;font-weight:700}
+#pos{height:100%;display:grid;gap:4px;padding:4px;grid-template:"products sizes order" 1.25fr "products sizes pad" .25fr "cats cats pad" 1fr/minmax(0,1fr) 13% 32%}
+#pos>*{min-width:0;min-height:0;border-radius:10px;background:#ece7e8;padding:6px}
+#products{grid-area:products;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:minmax(72px,104px);gap:6px;align-content:start;overflow:auto}
+#products button{font-size:14px;padding:6px;line-height:1.2;overflow:hidden}
+#sizes{grid-area:sizes;display:flex;flex-direction:column;gap:6px}#sizes button{flex:1;max-height:110px;font-size:16px}#sizes small{display:block;font-weight:400}
+#sizes p{margin:auto;writing-mode:vertical-rl;color:#76676c}
+#cats{grid-area:cats;display:flex;gap:6px}#cats button{flex:1;font-size:16px;background:#d9d0d3}
+#pos button.on{background:#8b1e3f;color:#fff}button:disabled{opacity:.35}button:active{filter:brightness(.9)}
+#order{grid-area:order;display:flex;flex-direction:column}
+#cart{flex:1;overflow:auto;min-height:0}#cart button{display:flex;justify-content:space-between;gap:8px;width:100%;padding:6px 8px;margin-bottom:3px;font-size:13px;font-weight:500;text-align:left}
+#info{font-size:13px;display:flex;justify-content:space-between;gap:8px;padding-top:3px}#total{font-size:26px;font-weight:800;text-align:right}
+#pad{grid-area:pad;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:4px}#pad button{font-size:clamp(20px,5vmin,40px);font-weight:800}
+#pad [data-k=ok]{background:#1f7a4d;color:#fff}#pad [data-k=x]{color:#b3261e}
+dialog{margin:auto;width:min(92vw,560px);max-height:85vh;border:0;border-radius:14px;padding:16px}dialog::backdrop{background:#0008}
+dialog button,dialog input{padding:10px;margin:6px 6px 6px 0;background:#ece7e8;border:0;border-radius:8px}.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+#toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#211b1d;color:#fff;padding:10px 16px;border-radius:8px;z-index:5}#toast:empty{display:none}
+@media(orientation:portrait){#pos{grid-template:"order order" 24% "products sizes" minmax(0,1fr) "cats cats" 56px "pad pad" 32%/minmax(0,1fr) 72px}}
+</style></head><body>
+<main id="pos">
+<div id="products"></div><div id="sizes"></div>
+<div id="order"><div id="cart"></div><div id="info"></div><div id="total"></div></div>
+<div id="cats"></div>
+<div id="pad"></div>
+</main>
+<dialog id="menu"><form method="dialog"><button>Close</button></form>
+<b>Daily report</b><br><input type="date" id="reportDate"><div id="report"></div><button id="csv">Export daily CSV</button>
+<p><b>Backup and restore</b></p><button id="exportBackup">Download backup</button><input type="file" id="restore" accept="application/json">
+<button id="clear">Clear all sales</button></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
